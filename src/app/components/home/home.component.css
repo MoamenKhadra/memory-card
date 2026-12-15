@@ -1,0 +1,272 @@
+:host {
+  display: block;
+}
+
+.home {
+  width: 100%;
+  max-width: 72rem;
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: 1rem clamp(1rem, 4vw, 2.5rem) 2rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.home-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.brand-ball {
+  width: 1.6rem;
+  height: 1.6rem;
+  color: var(--accent);
+}
+
+.brand-name {
+  font-family: 'Fredoka', ui-sans-serif, system-ui;
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.home-main {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.25rem, 3vw, 2.25rem);
+  padding-block: clamp(1.5rem, 6vw, 4rem) 0;
+}
+
+.home-hero {
+  max-width: 46rem;
+  animation: fade-up 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.home-kicker {
+  margin: 0 0 0.65rem;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.home-title {
+  margin: 0;
+  font-family: 'Fredoka', ui-sans-serif, system-ui;
+  font-size: clamp(2.2rem, 6.4vw, 4.35rem);
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+}
+
+.home-title span {
+  color: var(--accent);
+  text-shadow: 0 0 34px rgba(255, 203, 5, 0.22);
+}
+
+.home-sub {
+  max-width: 34rem;
+  margin: 1rem 0 0;
+  font-size: clamp(0.9rem, 1.6vw, 1.05rem);
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+/* ------------------------------------------------------- DIFFICULTIES */
+
+.difficulty-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.difficulty-card {
+  --diff: var(--accent);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.3rem;
+  padding: 1.1rem 1.15rem 1rem;
+  text-align: left;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--diff);
+  border-radius: 1rem;
+  background:
+    linear-gradient(180deg, rgba(22, 33, 58, 0.92) 0%, rgba(13, 21, 38, 0.92) 100%);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+  transition:
+    transform 0.18s cubic-bezier(0.2, 0.8, 0.2, 1),
+    border-color 0.18s,
+    box-shadow 0.18s;
+  animation: fade-up 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.difficulty-card[data-difficulty='easy'] {
+  --diff: var(--success);
+}
+
+.difficulty-card[data-difficulty='medium'] {
+  --diff: var(--warning);
+}
+
+.difficulty-card[data-difficulty='hard'] {
+  --diff: var(--danger);
+}
+
+.difficulty-card:nth-child(2) {
+  animation-delay: 0.05s;
+}
+
+.difficulty-card:nth-child(3) {
+  animation-delay: 0.1s;
+}
+
+.difficulty-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--diff);
+  box-shadow: 0 20px 34px -24px var(--diff);
+}
+
+.difficulty-card:active {
+  transform: translateY(-1px) scale(0.995);
+}
+
+.difficulty-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  width: 100%;
+}
+
+.difficulty-name {
+  font-family: 'Fredoka', ui-sans-serif, system-ui;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.difficulty-best {
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--diff);
+}
+
+.difficulty-cards {
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.difficulty-time {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.difficulty-cta {
+  margin-top: 0.35rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--diff);
+}
+
+/* ------------------------------------------------------------- TOOLS */
+
+.home-tools {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.first-visit {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.home-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding-top: 0.5rem;
+  font-size: 0.7rem;
+  color: var(--muted);
+  opacity: 0.8;
+}
+
+/* --------------------------------------------------------- HOW TO PLAY */
+
+.how-to-dialog {
+  width: min(92vw, 30rem);
+  max-width: 30rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+}
+
+.how-to-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding: 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: 1.3rem;
+  background: rgba(13, 21, 38, 0.97);
+  box-shadow: 0 40px 90px -40px rgba(0, 0, 0, 0.95);
+}
+
+.how-to-card h2 {
+  margin: 0;
+  font-family: 'Fredoka', ui-sans-serif, system-ui;
+  font-size: 1.5rem;
+}
+
+.how-to-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  margin: 0;
+  padding-left: 1.2rem;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.how-to-steps strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.how-to-note {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.how-to-card .btn {
+  align-self: flex-start;
+}
+
+@media (max-width: 720px) {
+  .difficulty-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .difficulty-card {
+    padding: 1rem;
+  }
+}

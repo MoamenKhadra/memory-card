@@ -8,5 +8,6 @@ export interface IGameRecord {
   score: number;
   totalTime: number;
   state?: 'win' | 'lose' | null;
-  date?: Date;
+  /** ISO date string, so records survive a JSON round-trip through localStorage. */
+  date?: string;
 }

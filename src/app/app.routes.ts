@@ -13,4 +13,8 @@ export const routes: Routes = [
     component: GameComponent,
     canActivate: [levelGuard],
   },
+  {
+    path: '**',
+    redirectTo: '',
+  },
 ];

@@ -1,0 +1,28 @@
+.app-shell {
+  position: relative;
+  min-height: 100dvh;
+  overflow-x: clip;
+}
+
+.app-decor {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.app-ball {
+  position: absolute;
+  right: -18vmax;
+  bottom: -26vmax;
+  width: 64vmax;
+  height: 64vmax;
+  color: #8fb7ff;
+  opacity: 0.05;
+}
+
+.app-content {
+  position: relative;
+  z-index: 1;
+}

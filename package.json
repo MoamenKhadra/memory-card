@@ -10,7 +10,6 @@
   },
   "private": true,
   "dependencies": {
-    "@angular/animations": "^21.2.27",
     "@angular/common": "^21.2.27",
     "@angular/compiler": "^21.2.27",
     "@angular/core": "^21.2.27",
@@ -18,6 +17,7 @@
     "@angular/platform-browser": "^21.2.27",
     "@angular/platform-browser-dynamic": "^21.2.27",
     "@angular/router": "^21.2.27",
+    "canvas-confetti": "^1.9.4",
     "dotenv": "^16.4.7",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0",
@@ -27,6 +27,7 @@
     "@angular-devkit/build-angular": "^21.2.33",
     "@angular/cli": "^21.2.33",
     "@angular/compiler-cli": "^21.2.27",
+    "@types/canvas-confetti": "^1.9.0",
     "@types/jasmine": "~5.1.0",
     "daisyui": "^4.12.23",
     "jasmine-core": "~5.4.0",

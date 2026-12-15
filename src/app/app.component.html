@@ -1,3 +1,13 @@
-<div class="h-screen bg-black/75">
-  <router-outlet />
+<div class="app-shell">
+  <div class="app-decor" aria-hidden="true">
+    <svg class="app-ball" viewBox="0 0 100 100" fill="none">
+      <circle cx="50" cy="50" r="46" stroke="currentColor" stroke-width="1.5" />
+      <path d="M4 50h92" stroke="currentColor" stroke-width="1.5" />
+      <circle cx="50" cy="50" r="14" stroke="currentColor" stroke-width="1.5" />
+    </svg>
+  </div>
+
+  <div class="app-content">
+    <router-outlet />
+  </div>
 </div>

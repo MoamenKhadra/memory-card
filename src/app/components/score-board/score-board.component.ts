@@ -1,22 +1,16 @@
-import { Component, inject, OnInit } from '@angular/core';
-import { StorageService } from '../../services/storage.service';
-import { IGameRecord } from '../../models/igame-record';
 import { DatePipe } from '@angular/common';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { DurationPipe } from '../../pipes/duration.pipe';
+import { StorageService } from '../../services/storage.service';
 
 @Component({
   selector: 'app-score-board',
-  imports: [DatePipe],
+  imports: [DatePipe, DurationPipe],
   templateUrl: './score-board.component.html',
   styleUrl: './score-board.component.css',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class ScoreBoardComponent implements OnInit {
-  private _storageService = inject(StorageService);
-  gameRecords!: IGameRecord[];
-
-  ngOnInit(): void {
-    if (this._storageService.gameRecords.length > 5)
-      this.gameRecords = this._storageService.gameRecords.slice(-5);
-    else this.gameRecords = this._storageService.gameRecords;
-    this.gameRecords.reverse();
-  }
+export class ScoreBoardComponent {
+  private readonly storage = inject(StorageService);
+  protected readonly records = this.storage.recentRecords;
 }
