@@ -1,53 +1,167 @@
-<div class="flex flex-col justify-evenly items-center h-full">
-  <div
-    class="text-center text-4xl sm:text-6xl text-secondary font-bold blue-stroke italic animate-bounce"
-  >
-    Pokemon Memory Card
-  </div>
-  <div class="w-11/12 sm:w-2/4">
-    <app-score-board />
-  </div>
-  <div class="w-8/12 sm:w-2/4">
-    <div>
-      <div
-        class="text-center text-3xl sm:text-5xl text-secondary font-bold blue-stroke mb-4 animate-pulse"
-      >
-        Start
-      </div>
-      <div
-        class="flex flex-row justify-around text-xl sm:text-3xl font-medium font-mono"
-      >
-        <button
-          (click)="navigate('easy', 1)"
-          class="text-yellow-300 blue-stroke hover:font-bold"
-        >
-          Easy
-        </button>
-        <button
-          (click)="navigate('medium', 1)"
-          class="text-orange-500 blue-stroke hover:font-bold"
-        >
-          Medium
-        </button>
-        <button
-          (click)="navigate('hard', 1)"
-          class="text-red-600 blue-stroke hover:font-bold"
-        >
-          Hard
-        </button>
-      </div>
+<div class="home">
+  <header class="home-top">
+    <div class="brand">
+      <svg class="brand-ball" viewBox="0 0 100 100" aria-hidden="true">
+        <circle class="brand-ball__shell" cx="50" cy="50" r="41" />
+        <path class="brand-ball__top" d="M9 50a41 41 0 0 1 82 0Z" />
+        <path class="brand-ball__band" d="M9 50h82" />
+        <circle class="brand-ball__hub" cx="50" cy="50" r="14" />
+      </svg>
+      <span class="brand-name">Poké Memory</span>
     </div>
-  </div>
-  <div class="">
-    <div
-      class="tooltip tooltip-warning"
-      data-tip="It is simple. Just don't pick a card twice."
-    >
+    <div class="home-actions">
+      <div class="home-tools">
+        @if (totalGames() === 0) {
+          <span class="first-visit">New here? The rules take ten seconds.</span>
+        }
+        <button
+          type="button"
+          class="btn btn-ghost btn-sm"
+          (click)="openHowTo()"
+        >
+          How to play
+        </button>
+      </div>
       <button
-        class="btn btn-circle bg-secondary border-primary text-primary hover:bg-primary hover:text-secondary hover:border-secondary text-xl font-bold border-4"
+        type="button"
+        class="icon-btn"
+        (click)="toggleSound()"
+        [attr.aria-label]="soundEnabled() ? 'Mute sound' : 'Enable sound'"
+        [attr.aria-pressed]="soundEnabled()"
+        [title]="soundEnabled() ? 'Mute sound' : 'Enable sound'"
       >
-        ?
+        @if (soundEnabled()) {
+          <svg
+            viewBox="0 0 24 24"
+            width="20"
+            height="20"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M4 9v6h4l5 4V5L8 9H4Z"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+            />
+          </svg>
+        } @else {
+          <svg
+            viewBox="0 0 24 24"
+            width="20"
+            height="20"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M4 9v6h4l5 4V5L8 9H4Z"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M16 9l5 6M21 9l-5 6"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+            />
+          </svg>
+        }
+      </button>
+      <app-theme-toggle />
+    </div>
+  </header>
+
+  <main class="home-main">
+    <section class="home-hero">
+      <p class="home-kicker">Memory game</p>
+      <h1 class="home-title">
+        Don’t pick the same<br />
+        <span>Pokémon twice.</span>
+      </h1>
+      <p class="home-sub">
+        Watch the board reshuffle. Spot a new face. Stay ahead of the clock.
+      </p>
+    </section>
+
+    <section class="difficulty-grid" aria-label="Choose a difficulty">
+      @for (difficulty of difficulties; track difficulty) {
+        <button
+          type="button"
+          class="difficulty-card"
+          [attr.data-difficulty]="difficulty"
+          (click)="navigate(difficulty)"
+        >
+          <span class="difficulty-top">
+            <span class="difficulty-name">{{ config[difficulty].label }}</span>
+            @if (bestScores()[difficulty] > 0) {
+              <span class="difficulty-best"
+                >Best {{ bestScores()[difficulty] }}</span
+              >
+            } @else {
+              <span class="difficulty-best">No best yet</span>
+            }
+          </span>
+          <span class="difficulty-cards"
+            >{{ config[difficulty].shown }} cards</span
+          >
+          <span class="difficulty-time">
+            5 levels · {{ levelTimeMap[1] }}s → {{ levelTimeMap[5] }}s per pick
+          </span>
+          <span class="difficulty-cta">
+            Play <span aria-hidden="true">→</span>
+          </span>
+        </button>
+      }
+    </section>
+
+    <app-score-board />
+
+    <footer class="home-footer">
+      <span
+        >{{ totalGames() }}
+        {{ totalGames() === 1 ? "game" : "games" }} played</span
+      >
+      <span>Sprites © PokéAPI</span>
+    </footer>
+  </main>
+
+  <dialog
+    #howToDialog
+    class="modal-card how-to-dialog"
+    tabindex="-1"
+    aria-labelledby="how-to-title"
+    (click)="onHowToClick($event)"
+    (cancel)="closeHowTo()"
+  >
+    <div class="how-to-card">
+      <h2 id="how-to-title">How to play</h2>
+      <ol class="how-to-steps">
+        <li>
+          <strong>Pick a face.</strong> Choose any Pokémon you have not picked
+          yet in this level.
+        </li>
+        <li>
+          <strong>Watch the shuffle.</strong> The board reshuffles after every
+          pick and some faces change.
+        </li>
+        <li>
+          <strong>Don’t repeat.</strong> Picking the same Pokémon twice ends the
+          level — and the timer is always running.
+        </li>
+      </ol>
+      <p class="how-to-note">
+        Five levels. Each level gives you less time per pick.
+      </p>
+      <button type="button" class="btn btn-primary" (click)="closeHowTo()">
+        Got it
       </button>
     </div>
-  </div>
+  </dialog>
 </div>

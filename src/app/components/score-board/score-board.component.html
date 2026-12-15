@@ -1,42 +1,73 @@
-<div>
-  <div
-    class="text-center text-3xl sm:text-5xl text-secondary font-bold blue-stroke mb-4"
-  >
-    Score Board
-  </div>
-  <div class="relative overflow-auto max-h-64">
-    <table class="w-full font-mono text-sm text-left rtl:text-right text-white">
-      <thead
-        class="font-sans sm:text-lg text-yellow-300 uppercase drop-shadow-2xl shadow-primary"
-      >
-        <tr>
-          <th scope="col" class="px-1 py-2">Date</th>
-          <th scope="col" class="px-1 py-2">Diff.</th>
-          <th scope="col" class="px-1 py-2">State</th>
-          <th scope="col" class="px-1 py-2">Level</th>
-          <th scope="col" class="px-1 py-2">Score</th>
-          <th scope="col" class="px-1 py-2">Time</th>
-        </tr>
-      </thead>
-      <tbody>
-        @for (record of gameRecords; track record.id) {
-        <tr class="">
-          <td class="px-1 py-2">
-            {{ record.date | date : "hh:mm MMM, dd YYYY" }}
-          </td>
-          <th
-            scope="row"
-            class="px-1 py-2 font-medium text-gray-900 whitespace-nowrap dark:text-white"
-          >
-            {{ record.difficulty }}
-          </th>
-          <td class="px-1 py-2">{{ record.state }}</td>
-          <td class="px-1 py-2">{{ record.level }}</td>
-          <td class="px-1 py-2">{{ record.score }}</td>
-          <td class="px-1 py-2">{{ record.totalTime | date : "mm:ss" }}</td>
-        </tr>
-        }
-      </tbody>
-    </table>
-  </div>
-</div>
+<section class="panel scoreboard" aria-labelledby="scoreboard-title">
+  <header class="scoreboard-head">
+    <h2 id="scoreboard-title" class="section-title">Scoreboard</h2>
+    <span class="pill">Last 5</span>
+  </header>
+
+  @if (records().length === 0) {
+    <p class="scoreboard-empty">
+      No games yet — pick a difficulty and the results will show up here.
+    </p>
+  } @else {
+    <div class="scoreboard-table-wrap">
+      <table class="scoreboard-table">
+        <caption class="sr-only">Your last five games</caption>
+        <thead>
+          <tr>
+            <th scope="col">Date</th>
+            <th scope="col">Difficulty</th>
+            <th scope="col">Result</th>
+            <th scope="col">Level</th>
+            <th scope="col">Score</th>
+            <th scope="col">Time</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (record of records(); track record.id) {
+            <tr>
+              <td>{{ record.date ? (record.date | date: 'MMM d, HH:mm') : '—' }}</td>
+              <td class="capitalize">{{ record.difficulty }}</td>
+              <td>
+                <span
+                  class="result-badge"
+                  [class.is-win]="record.state === 'win'"
+                  [class.is-loss]="record.state === 'lose'"
+                >
+                  {{ record.state === 'win' ? 'Win' : record.state === 'lose' ? 'Loss' : '—' }}
+                </span>
+              </td>
+              <td class="mono">{{ record.level }}</td>
+              <td class="mono">{{ record.score }}</td>
+              <td class="mono">{{ record.totalTime | duration }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <ul class="scoreboard-cards">
+      @for (record of records(); track record.id) {
+        <li class="score-card">
+          <div class="score-card-top">
+            <span class="score-card-date">
+              {{ record.date ? (record.date | date: 'MMM d, HH:mm') : '—' }}
+            </span>
+            <span
+              class="result-badge"
+              [class.is-win]="record.state === 'win'"
+              [class.is-loss]="record.state === 'lose'"
+            >
+              {{ record.state === 'win' ? 'Win' : record.state === 'lose' ? 'Loss' : '—' }}
+            </span>
+          </div>
+          <div class="score-card-meta">
+            <span class="capitalize">{{ record.difficulty }}</span>
+            <span>Level {{ record.level }}</span>
+            <span>{{ record.score }} pts</span>
+            <span>{{ record.totalTime | duration }}</span>
+          </div>
+        </li>
+      }
+    </ul>
+  }
+</section>

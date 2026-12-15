@@ -1,40 +1,178 @@
-.flip-card {
-  background-color: transparent;
-  perspective: 1000px; /* Remove this if you don't want the 3D effect */
+:host {
+  display: block;
 }
 
-/* This container is needed to position the front and back side */
-.flip-card-inner {
+.poke-card {
   position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  perspective: 900px;
+  view-transition-class: poke-card;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.18s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.poke-card:not(.is-disabled):hover {
+  transform: translateY(-5px) rotate(-1deg);
+}
+
+.poke-card:not(.is-disabled):active {
+  transform: translateY(-1px) scale(0.97);
+}
+
+.poke-card.is-disabled {
+  cursor: default;
+}
+
+.poke-card:focus-visible {
+  outline: none;
+}
+
+.poke-card:focus-visible .poke-card__face {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.poke-card__inner {
+  position: relative;
+  display: block;
   width: 100%;
   height: 100%;
-  text-align: center;
-  transition: transform 0.8s;
   transform-style: preserve-3d;
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-/* Do an horizontal flip when you move the mouse over the flip box container */
-.flip-card:target .flip-card-inner {
+.poke-card.is-flipped .poke-card__inner {
   transform: rotateY(180deg);
 }
 
-/* Position the front and back side */
-.flip-card-front,
-.flip-card-back {
+.poke-card__face,
+.poke-card__back {
   position: absolute;
-  width: 100%;
-  height: 100%;
-  -webkit-backface-visibility: hidden; /* Safari */
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 1rem;
   backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
 }
 
-/* Style the front side (fallback if image is missing) */
-.flip-card-front {
+.poke-card__face {
+  background: linear-gradient(180deg, #fbfdff 0%, #edf3ff 100%);
+  border: 1px solid var(--card-border);
+  box-shadow:
+    var(--card-shadow),
+    inset 0 0 0 1px rgba(27, 37, 89, 0.06);
+  padding: 0.5rem;
 }
 
-/* Style the back side */
-.flip-card-back {
-  @apply bg-white bg-fixed bg-center bg-cover;
-  background-image: url("/cardback.jpg");
+.poke-card__glow {
+  position: absolute;
+  inset: 0;
+  opacity: 0.95;
+  pointer-events: none;
+}
+
+.poke-card__dex {
+  position: absolute;
+  top: 0.45rem;
+  right: 0.55rem;
+  z-index: 1;
+  font-family: 'Roboto Mono', ui-monospace, monospace;
+  font-size: clamp(0.5rem, 1.6vw, 0.7rem);
+  color: #64748b;
+  letter-spacing: 0.02em;
+}
+
+.poke-card__sprite {
+  position: relative;
+  z-index: 1;
+  width: 70%;
+  height: 70%;
+  object-fit: contain;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 8px 10px rgba(7, 13, 24, 0.22));
+}
+
+.poke-card__sprite--missing {
+  display: grid;
+  place-items: center;
+  font-size: 2rem;
+  font-weight: 700;
+  color: #94a3b8;
+}
+
+.poke-card__name {
+  position: absolute;
+  left: 0.45rem;
+  bottom: 0.45rem;
+  z-index: 1;
+  max-width: calc(100% - 0.9rem);
+  padding: 0.16rem 0.45rem;
+  border-radius: 999px;
+  border-left: 3px solid var(--type-color, var(--accent));
+  background: rgba(7, 13, 24, 0.92);
+  color: #ffffff;
+  font-size: clamp(0.52rem, 2vw, 0.78rem);
+  font-weight: 600;
+  line-height: 1.25;
+  text-transform: capitalize;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.poke-card__back {
   transform: rotateY(180deg);
+  background: linear-gradient(180deg, var(--card-back-top) 0%, var(--card-back-bottom) 100%);
+  border: 1px solid var(--line);
+  box-shadow: var(--card-shadow);
+}
+
+.poke-card__ball {
+  width: 52%;
+  height: 52%;
+  opacity: 0.95;
+}
+
+.poke-card__ball-shell {
+  fill: #ffffff;
+  stroke: var(--ball-ink);
+  stroke-width: 6;
+}
+
+.poke-card__ball-top {
+  fill: var(--ball-red);
+}
+
+.poke-card__ball-band {
+  stroke: var(--ball-ink);
+  stroke-width: 6;
+}
+
+.poke-card__ball-hub {
+  fill: #ffffff;
+  stroke: var(--ball-ink);
+  stroke-width: 6;
+}
+
+.poke-card.is-wrong .poke-card__face {
+  border-color: var(--danger);
+  box-shadow:
+    0 0 0 3px color-mix(in srgb, var(--danger) 55%, transparent),
+    var(--card-shadow);
+}
+
+.poke-card.is-wrong {
+  animation: shake 0.4s ease-in-out;
 }

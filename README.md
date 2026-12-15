@@ -1,59 +1,107 @@
-# MemoryCard
+# Poké Memory
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.0.2.
+A fast-paced Pokémon memory game built with Angular, Tailwind CSS and daisyUI.
+
+The board reshuffles after every pick. Some faces stay, some are swapped out, and
+you have to keep track of which Pokémon you have already chosen.
+
+## How to play
+
+1. Pick a Pokémon you have not picked yet in this level.
+2. The board reshuffles after every pick — the layout and some faces change.
+3. Picking the same Pokémon twice ends the level. So does letting the timer run out.
+4. Clear a level by picking every new face before the time is up.
+5. There are five levels per run. The time allowed per pick drops each level:
+   15s → 12s → 9s → 6s → 3s.
+
+Difficulties change the board size:
+
+| Difficulty | Cards on the board | Pokémon in the level pool |
+| ---------- | ------------------ | ------------------------- |
+| Easy       | 8                  | 12                        |
+| Medium     | 12                 | 14                        |
+| Hard       | 16                 | 18                        |
+
+Results (win/loss, level, score, duration) are stored in `localStorage` and the
+best winning score per difficulty is shown on the home screen.
+
+## Stack
+
+- Angular 21 (standalone components, signals, OnPush, zone.js change detection)
+- Tailwind CSS 3 + daisyUI 4 with custom `pokeday` (light) and `pokenight` (dark) themes
+- `canvas-confetti` (lazily imported on a win)
+- Web Audio API for synthesized sound effects — no audio assets are bundled
+- Sprites and data from [PokéAPI](https://pokeapi.co)
+
+## Themes
+
+The game ships with two palettes: `pokeday` (cream and navy, the default) and
+`pokenight` (navy and Poké Ball red). The sun/moon button next to the sound
+toggle on the home screen switches between them. A first visit follows the
+operating system preference; the choice is then remembered in `localStorage`.
+
+Saved preferences:
+
+| Key           | Contents                                      |
+| ------------- | --------------------------------------------- |
+| `gameRecords` | Recent runs (win/loss, level, score, time)    |
+| `mc:sound`    | `true`/`false` sound preference               |
+| `mc:theme`    | `pokeday` or `pokenight`                      |
 
 ## Development server
 
-To start a local development server, run:
+The API URL is read from `src/.env`, which is generated into
+`src/environments/environment*.ts` on every `start`/`build`:
 
 ```bash
-ng serve
+# src/.env
+apiUrl=https://pokeapi.co/api/v2/pokemon
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+Then run:
 
 ```bash
-ng generate component component-name
+npm install
+npm start
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Open `http://localhost:4200/`. The app reloads on file changes.
+
+## Production build
 
 ```bash
-ng generate --help
+npm run build
 ```
 
-## Building
+Artifacts are written to `dist/`.
 
-To build the project run:
+## Unit tests
 
 ```bash
-ng build
+npm test -- --watch=false --browsers=ChromeHeadless
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+Karma needs a Chromium-based browser. If Chrome is not installed at the default
+location, point `CHROME_BIN` at one before running the tests, for example:
 
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
-```bash
-ng test
+```powershell
+$env:CHROME_BIN = "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"
+npm test -- --watch=false --browsers=ChromeHeadless
 ```
 
-## Running end-to-end tests
+## Project layout
 
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
 ```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+src/app
+├── components
+│   ├── game        # board, HUD, timer, result dialog
+│   ├── home        # hero, difficulty picker, how-to dialog
+│   ├── poke-card   # single flip card
+│   ├── score-board # recent results
+│   └── theme-toggle # light/dark switcher
+├── guards          # level navigation guard
+├── models          # Pokémon, difficulty, level and record types
+├── pipes           # duration formatting
+├── services        # game state, PokéAPI access, storage, sound
+└── utils           # shuffle, parameter parsing, type colours, confetti
+```

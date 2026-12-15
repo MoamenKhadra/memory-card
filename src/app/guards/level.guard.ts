@@ -1,26 +1,21 @@
 import { inject } from '@angular/core';
 import { CanActivateFn, Router } from '@angular/router';
+import { MAX_LEVEL } from '../models/level.type';
+import { parseLevel, readLevelFromUrl } from '../utils/params.util';
 
-export const levelGuard: CanActivateFn = (route, state) => {
+/**
+ * Allows entering a level from the home screen, retrying the current level, or
+ * moving one level forward. Anything else goes back home.
+ */
+export const levelGuard: CanActivateFn = (route) => {
   const router = inject(Router);
-  // Get query params of the route being activated (next route)
-  const nextRouteQueryParams = route.queryParamMap;
+  const nextLevel = parseLevel(route.queryParamMap.get('level'));
+  const currentLevel = readLevelFromUrl(window.location.href);
 
-  // Get CURRENT route query params from current URL
-  const currentUrl = new URL(window.location.href);
+  const allowed =
+    nextLevel >= 1 &&
+    nextLevel <= MAX_LEVEL &&
+    (nextLevel === currentLevel || nextLevel === currentLevel + 1);
 
-  let currentLevel = parseInt(currentUrl.searchParams.get('level') ?? '0');
-  let nextLevel = parseInt(nextRouteQueryParams.get('level') ?? '0');
-
-  let prevLevel = router
-    .getCurrentNavigation()
-    ?.previousNavigation?.extractedUrl.queryParamMap.get('level');
-
-  if (nextLevel === currentLevel && prevLevel === null) return true;
-
-  if (nextLevel === currentLevel + 1)
-    if (nextLevel <= 5 && nextLevel >= 1) return true;
-
-  router.navigateByUrl('/');
-  return false;
+  return allowed ? true : router.createUrlTree(['/']);
 };
