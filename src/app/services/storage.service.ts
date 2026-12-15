@@ -1,6 +1,7 @@
 import { computed, Injectable, signal } from '@angular/core';
 import { Difficulty } from '../models/difficulty.type';
 import { IGameRecord } from '../models/igame-record';
+import { isTheme, systemTheme, Theme, THEME_STORAGE_KEY } from '../models/theme.type';
 
 const RECORDS_KEY = 'gameRecords';
 const SOUND_KEY = 'mc:sound';
@@ -12,6 +13,7 @@ const MAX_RECORDS = 50;
 export class StorageService {
   readonly records = signal<IGameRecord[]>(this.loadRecords());
   readonly soundEnabled = signal<boolean>(this.loadSoundEnabled());
+  readonly theme = signal<Theme>(this.loadTheme());
 
   readonly bestScores = computed<Record<Difficulty, number>>(() => {
     const best: Record<Difficulty, number> = { easy: 0, medium: 0, hard: 0 };
@@ -39,6 +41,15 @@ export class StorageService {
     }
   }
 
+  toggleTheme(): void {
+    this.theme.update((theme) => (theme === 'pokeday' ? 'pokenight' : 'pokeday'));
+    try {
+      localStorage.setItem(THEME_STORAGE_KEY, this.theme());
+    } catch {
+      // Storage may be unavailable (private mode); the theme still changes for this visit.
+    }
+  }
+
   private loadRecords(): IGameRecord[] {
     try {
       const raw = localStorage.getItem(RECORDS_KEY);
@@ -56,6 +67,16 @@ export class StorageService {
     } catch {
       return true;
     }
+  }
+
+  private loadTheme(): Theme {
+    try {
+      const stored = localStorage.getItem(THEME_STORAGE_KEY);
+      if (isTheme(stored)) return stored;
+    } catch {
+      // Storage may be unavailable (private mode); fall back to the OS preference.
+    }
+    return systemTheme();
   }
 
   private persistRecords(): void {

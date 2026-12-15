@@ -10,7 +10,7 @@ export async function celebrate(finale = false): Promise<void> {
   if (prefersReducedMotion()) return;
   try {
     const { default: confetti } = await import('canvas-confetti');
-    const colors = ['#FFCB05', '#2F80ED', '#34D399', '#F05252', '#E6EDF8'];
+    const colors = ['#FFCB05', '#3B4CCA', '#E3350D', '#FFFFFF', '#1E8E54'];
     const base = { colors, disableForReducedMotion: true, zIndex: 60 };
 
     confetti({ ...base, particleCount: 70, spread: 70, angle: 60, origin: { x: 0.12, y: 0.9 } });

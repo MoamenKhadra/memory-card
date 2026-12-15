@@ -28,10 +28,25 @@ best winning score per difficulty is shown on the home screen.
 ## Stack
 
 - Angular 21 (standalone components, signals, OnPush, zone.js change detection)
-- Tailwind CSS 3 + daisyUI 4 with a custom `pokearena` dark theme
+- Tailwind CSS 3 + daisyUI 4 with custom `pokeday` (light) and `pokenight` (dark) themes
 - `canvas-confetti` (lazily imported on a win)
 - Web Audio API for synthesized sound effects — no audio assets are bundled
 - Sprites and data from [PokéAPI](https://pokeapi.co)
+
+## Themes
+
+The game ships with two palettes: `pokeday` (cream and navy, the default) and
+`pokenight` (navy and Poké Ball red). The sun/moon button next to the sound
+toggle on the home screen switches between them. A first visit follows the
+operating system preference; the choice is then remembered in `localStorage`.
+
+Saved preferences:
+
+| Key           | Contents                                      |
+| ------------- | --------------------------------------------- |
+| `gameRecords` | Recent runs (win/loss, level, score, time)    |
+| `mc:sound`    | `true`/`false` sound preference               |
+| `mc:theme`    | `pokeday` or `pokenight`                      |
 
 ## Development server
 
@@ -82,7 +97,8 @@ src/app
 │   ├── game        # board, HUD, timer, result dialog
 │   ├── home        # hero, difficulty picker, how-to dialog
 │   ├── poke-card   # single flip card
-│   └── score-board # recent results
+│   ├── score-board # recent results
+│   └── theme-toggle # light/dark switcher
 ├── guards          # level navigation guard
 ├── models          # Pokémon, difficulty, level and record types
 ├── pipes           # duration formatting

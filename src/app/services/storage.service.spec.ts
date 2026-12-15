@@ -44,4 +44,21 @@ describe('StorageService', () => {
 
     expect(service.bestScores().hard).toBe(0);
   });
+
+  it('toggles the theme and persists the choice', () => {
+    const before = service.theme();
+    service.toggleTheme();
+
+    expect(service.theme()).not.toBe(before);
+    expect(localStorage.getItem('mc:theme')).toBe(service.theme());
+  });
+
+  it('restores the stored theme on the next visit', () => {
+    localStorage.setItem('mc:theme', 'pokenight');
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({});
+    const restored = TestBed.inject(StorageService);
+
+    expect(restored.theme()).toBe('pokenight');
+  });
 });

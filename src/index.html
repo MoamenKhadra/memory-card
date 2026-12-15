@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="pokearena">
+<html lang="en" data-theme="pokeday">
   <head>
     <meta charset="utf-8" />
     <title>Poké Memory</title>
@@ -9,7 +9,26 @@
       name="description"
       content="A fast-paced Pokémon memory game. Watch the board reshuffle, spot a new face, and don't pick the same Pokémon twice."
     />
-    <meta name="theme-color" content="#070D18" />
+    <meta name="theme-color" content="#FFF8E5" />
+    <script>
+      // Apply the saved theme (or the OS preference on a first visit) before the
+      // first paint so the page never flashes the wrong palette.
+      (() => {
+        const dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        let theme = dark ? 'pokenight' : 'pokeday';
+        try {
+          const stored = localStorage.getItem('mc:theme');
+          if (stored === 'pokeday' || stored === 'pokenight') theme = stored;
+        } catch {
+          // Storage may be unavailable (private mode); fall back to the OS preference.
+        }
+        const root = document.documentElement;
+        root.dataset.theme = theme;
+        root.style.colorScheme = theme === 'pokenight' ? 'dark' : 'light';
+        const meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', theme === 'pokenight' ? '#0F1830' : '#FFF8E5');
+      })();
+    </script>
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

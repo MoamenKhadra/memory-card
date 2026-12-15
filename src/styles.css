@@ -4,18 +4,112 @@
 
 /* ------------------------------------------------------------------ tokens */
 
-:root {
-  --ink: #070d18;
-  --surface: #0d1526;
-  --surface-2: #16213a;
-  --line: #233252;
-  --text: #e6edf8;
-  --muted: #9aa8bf;
+/* Pokeday is the default look; the anti-FOUC script in index.html sets
+   data-theme before the first paint so neither theme flashes. */
+:root,
+[data-theme='pokeday'] {
+  --ink: #fff8e5;
+  --surface: #ffffff;
+  --surface-2: #fff1c2;
+  --line: #eadfc0;
+  --text: #1b2559;
+  --muted: #5d6890;
   --accent: #ffcb05;
-  --blue: #2f80ed;
-  --danger: #f05252;
-  --success: #34d399;
-  --warning: #fbbf24;
+  --accent-ink: #1b2559;
+  --blue: #3b4cca;
+  --blue-ink: #3b4cca;
+  --danger: #c8102e;
+  --danger-fill: #e3350d;
+  --success: #1e8e54;
+  --warning: #e08a00;
+
+  --focus: #3b4cca;
+  --marker: #ffcb05;
+  --marker-ink: #1b2559;
+  --marker-height: 0.52em;
+  --marker-bottom: 0.06em;
+  --glow-blue: rgba(59, 76, 202, 0.1);
+  --glow-accent: rgba(255, 203, 5, 0.24);
+  --dot: rgba(27, 37, 89, 0.07);
+  --scrim: rgba(27, 37, 89, 0.32);
+  --track: rgba(27, 37, 89, 0.12);
+
+  --panel-top: #ffffff;
+  --panel-bottom: #fffaea;
+  --shadow-panel: 0 18px 40px -30px rgba(27, 37, 89, 0.45);
+  --shadow-dialog: 0 40px 90px -40px rgba(27, 37, 89, 0.5);
+
+  --card-border: rgba(255, 255, 255, 0.9);
+  --card-shadow: 0 14px 24px -14px rgba(27, 37, 89, 0.42);
+  --card-back-top: #fff1c2;
+  --card-back-bottom: #ffe9a6;
+
+  --diff-default: #3b4cca;
+  --diff-default-ink: #3b4cca;
+  --diff-easy: #1e8e54;
+  --diff-easy-ink: #1e8e54;
+  --diff-medium: #e08a00;
+  --diff-medium-ink: #b07200;
+  --diff-hard: #c8102e;
+  --diff-hard-ink: #c8102e;
+
+  --decor: #3b4cca;
+  --ball-red: #e3350d;
+  --ball-ink: #1b2559;
+
+  color-scheme: light;
+}
+
+[data-theme='pokenight'] {
+  --ink: #0f1830;
+  --surface: #16224a;
+  --surface-2: #1e2d5c;
+  --line: #2c3d70;
+  --text: #f4f7ff;
+  --muted: #a9b4d0;
+  --accent: #ffcb05;
+  --accent-ink: #1b2559;
+  --blue: #2f6bff;
+  --blue-ink: #8aa4ff;
+  --danger: #ff6b5e;
+  --danger-fill: #e3350d;
+  --success: #3ddc97;
+  --warning: #ffc24b;
+
+  --focus: #ffcb05;
+  --marker: #ffcb05;
+  --marker-ink: #1b2559;
+  --marker-height: 0.9em;
+  --marker-bottom: 0.04em;
+  --glow-blue: rgba(47, 107, 255, 0.24);
+  --glow-accent: rgba(255, 203, 5, 0.1);
+  --dot: rgba(244, 247, 255, 0.055);
+  --scrim: rgba(2, 6, 16, 0.66);
+  --track: rgba(244, 247, 255, 0.12);
+
+  --panel-top: #16224a;
+  --panel-bottom: #0f1830;
+  --shadow-panel: 0 18px 40px -30px rgba(0, 0, 0, 0.9);
+  --shadow-dialog: 0 40px 90px -40px rgba(0, 0, 0, 0.95);
+
+  --card-border: rgba(255, 255, 255, 0.9);
+  --card-shadow: 0 14px 24px -14px rgba(0, 0, 0, 0.85);
+  --card-back-top: #fff1c2;
+  --card-back-bottom: #ffe9a6;
+
+  --diff-default: #ffcb05;
+  --diff-default-ink: #ffcb05;
+  --diff-easy: #3ddc97;
+  --diff-easy-ink: #3ddc97;
+  --diff-medium: #ffc24b;
+  --diff-medium-ink: #ffc24b;
+  --diff-hard: #ff6b5e;
+  --diff-hard-ink: #ff6b5e;
+
+  --decor: #8fb7ff;
+  --ball-red: #e3350d;
+  --ball-ink: #1b2559;
+
   color-scheme: dark;
 }
 
@@ -33,9 +127,9 @@ body {
   font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   background-color: var(--ink);
   background-image:
-    radial-gradient(60rem 40rem at 12% -8%, rgba(47, 128, 237, 0.24), transparent 62%),
-    radial-gradient(45rem 30rem at 96% 2%, rgba(255, 203, 5, 0.1), transparent 58%),
-    radial-gradient(rgba(230, 237, 248, 0.055) 1px, transparent 1px);
+    radial-gradient(60rem 40rem at 12% -8%, var(--glow-blue), transparent 62%),
+    radial-gradient(45rem 30rem at 96% 2%, var(--glow-accent), transparent 58%),
+    radial-gradient(var(--dot) 1px, transparent 1px);
   background-size:
     auto,
     auto,
@@ -43,6 +137,9 @@ body {
   background-attachment: scroll;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
 }
 
 * {
@@ -51,12 +148,12 @@ body {
 }
 
 ::selection {
-  background: rgba(255, 203, 5, 0.3);
-  color: #ffffff;
+  background: color-mix(in srgb, var(--accent) 70%, transparent);
+  color: var(--marker-ink);
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--focus);
   outline-offset: 2px;
 }
 
@@ -64,23 +161,35 @@ body {
 
 @layer components {
   .panel {
-    @apply rounded-2xl border border-line/70 bg-surface/70 shadow-xl shadow-black/30 backdrop-blur-md;
+    @apply rounded-2xl backdrop-blur-md;
+    border: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+    background: color-mix(in srgb, var(--surface) 80%, transparent);
+    box-shadow: var(--shadow-panel);
   }
 
   .section-title {
-    @apply font-display text-xl font-semibold tracking-tight text-content sm:text-2xl;
+    @apply font-display text-xl font-semibold tracking-tight sm:text-2xl;
+    color: var(--text);
   }
 
   .pill {
-    @apply inline-flex items-center gap-1 rounded-full border border-line bg-surface-2/70 px-2.5 py-1 text-[0.62rem] font-semibold uppercase tracking-[0.12em] text-muted;
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[0.62rem] font-semibold uppercase tracking-[0.12em];
+    border: 1px solid var(--line);
+    background: color-mix(in srgb, var(--surface-2) 72%, transparent);
+    color: var(--muted);
   }
 
   .icon-btn {
-    @apply grid h-11 w-11 shrink-0 place-items-center rounded-full border border-line bg-surface-2/80 text-muted transition;
+    @apply grid h-11 w-11 shrink-0 place-items-center rounded-full transition;
+    border: 1px solid var(--line);
+    background: color-mix(in srgb, var(--surface-2) 80%, transparent);
+    color: var(--muted);
   }
 
   .icon-btn:hover {
-    @apply border-accent/60 text-accent;
+    border-color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 24%, var(--surface-2));
+    color: var(--text);
   }
 
   .icon-btn:active {
@@ -186,7 +295,7 @@ dialog.modal-card:focus-visible {
 }
 
 dialog.modal-card::backdrop {
-  background-color: rgba(2, 6, 16, 0);
+  background-color: transparent;
   backdrop-filter: blur(0);
   transition-property: background-color, backdrop-filter, display, overlay;
   transition-duration: 0.22s;
@@ -195,13 +304,13 @@ dialog.modal-card::backdrop {
 }
 
 dialog.modal-card[open]::backdrop {
-  background-color: rgba(2, 6, 16, 0.62);
+  background-color: var(--scrim);
   backdrop-filter: blur(3px);
 }
 
 @starting-style {
   dialog.modal-card[open]::backdrop {
-    background-color: rgba(2, 6, 16, 0);
+    background-color: transparent;
     backdrop-filter: blur(0);
   }
 }

@@ -16,10 +16,11 @@ import { levelTimeMap } from '../../models/level.type';
 import { SoundService } from '../../services/sound.service';
 import { StorageService } from '../../services/storage.service';
 import { ScoreBoardComponent } from '../score-board/score-board.component';
+import { ThemeToggleComponent } from '../theme-toggle/theme-toggle.component';
 
 @Component({
   selector: 'app-home',
-  imports: [ScoreBoardComponent],
+  imports: [ScoreBoardComponent, ThemeToggleComponent],
   templateUrl: './home.component.html',
   styleUrl: './home.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,

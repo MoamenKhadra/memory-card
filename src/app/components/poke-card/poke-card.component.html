@@ -33,11 +33,11 @@
     </span>
 
     <span class="poke-card__back">
-      <svg class="poke-card__ball" viewBox="0 0 100 100" fill="none">
-        <circle cx="50" cy="50" r="41" stroke="currentColor" stroke-width="6" />
-        <path d="M9 50h82" stroke="currentColor" stroke-width="6" />
-        <circle cx="50" cy="50" r="14" fill="currentColor" />
-        <circle cx="50" cy="50" r="6.5" fill="#16213a" />
+      <svg class="poke-card__ball" viewBox="0 0 100 100" aria-hidden="true">
+        <circle class="poke-card__ball-shell" cx="50" cy="50" r="41" />
+        <path class="poke-card__ball-top" d="M9 50a41 41 0 0 1 82 0Z" />
+        <path class="poke-card__ball-band" d="M9 50h82" />
+        <circle class="poke-card__ball-hub" cx="50" cy="50" r="14" />
       </svg>
     </span>
   </span>

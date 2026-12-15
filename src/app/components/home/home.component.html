@@ -1,20 +1,15 @@
 <div class="home">
   <header class="home-top">
     <div class="brand">
-      <svg
-        class="brand-ball"
-        viewBox="0 0 100 100"
-        fill="none"
-        aria-hidden="true"
-      >
-        <circle cx="50" cy="50" r="41" stroke="currentColor" stroke-width="8" />
-        <path d="M9 50h82" stroke="currentColor" stroke-width="8" />
-        <circle cx="50" cy="50" r="14" fill="currentColor" />
-        <circle cx="50" cy="50" r="6" fill="var(--ink)" />
+      <svg class="brand-ball" viewBox="0 0 100 100" aria-hidden="true">
+        <circle class="brand-ball__shell" cx="50" cy="50" r="41" />
+        <path class="brand-ball__top" d="M9 50a41 41 0 0 1 82 0Z" />
+        <path class="brand-ball__band" d="M9 50h82" />
+        <circle class="brand-ball__hub" cx="50" cy="50" r="14" />
       </svg>
       <span class="brand-name">Poké Memory</span>
     </div>
-    <div class="flex gap-2">
+    <div class="home-actions">
       <div class="home-tools">
         @if (totalGames() === 0) {
           <span class="first-visit">New here? The rules take ten seconds.</span>
@@ -79,6 +74,7 @@
           </svg>
         }
       </button>
+      <app-theme-toggle />
     </div>
   </header>
 

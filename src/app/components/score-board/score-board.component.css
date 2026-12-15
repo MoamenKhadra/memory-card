@@ -46,7 +46,7 @@
 
 .scoreboard-table td {
   padding: 0.55rem;
-  border-bottom: 1px solid rgba(35, 50, 82, 0.55);
+  border-bottom: 1px solid color-mix(in srgb, var(--line) 55%, transparent);
   color: var(--text);
   white-space: nowrap;
 }
@@ -56,7 +56,7 @@
 }
 
 .scoreboard-table tbody tr:hover td {
-  background: rgba(47, 128, 237, 0.06);
+  background: color-mix(in srgb, var(--blue) 7%, transparent);
 }
 
 .scoreboard-table .mono {
@@ -80,14 +80,14 @@
 
 .result-badge.is-win {
   color: var(--success);
-  border-color: rgba(52, 211, 153, 0.35);
-  background: rgba(52, 211, 153, 0.1);
+  border-color: color-mix(in srgb, var(--success) 35%, transparent);
+  background: color-mix(in srgb, var(--success) 10%, transparent);
 }
 
 .result-badge.is-loss {
   color: var(--danger);
-  border-color: rgba(240, 82, 82, 0.35);
-  background: rgba(240, 82, 82, 0.1);
+  border-color: color-mix(in srgb, var(--danger) 35%, transparent);
+  background: color-mix(in srgb, var(--danger) 10%, transparent);
 }
 
 .scoreboard-cards {
@@ -103,7 +103,7 @@
   padding: 0.65rem 0.75rem;
   border: 1px solid var(--line);
   border-radius: 0.8rem;
-  background: rgba(22, 33, 58, 0.45);
+  background: color-mix(in srgb, var(--surface-2) 55%, transparent);
 }
 
 .score-card-top {
